@@ -90,7 +90,7 @@ export default function Vehicles() {
                                     <td className="table-cell font-mono text-slate-300">{v.license_plate}</td>
                                     <td className="table-cell">{v.capacity?.toLocaleString()} kg</td>
                                     <td className="table-cell">{v.odometer?.toLocaleString()} km</td>
-                                    <td className="table-cell">${v.acquisition_cost?.toLocaleString()}</td>
+                                    <td className="table-cell">₹{(v.acquisition_cost / 100000).toFixed(1)}L</td>
                                     <td className="table-cell"><StatusPill status={v.status} /></td>
                                     <td className="table-cell">
                                         <div className="flex items-center gap-1">

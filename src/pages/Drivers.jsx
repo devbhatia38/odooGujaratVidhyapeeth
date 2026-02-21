@@ -88,7 +88,7 @@ export default function Drivers() {
                                             <div className="flex items-center gap-1.5">
                                                 {expired && <AlertTriangle size={14} className="text-red-400" />}
                                                 <span className={expired ? 'text-red-400 font-medium' : 'text-slate-300'}>
-                                                    {d.license_expiry ? format(parseISO(d.license_expiry), 'MMM d, yyyy') : '—'}
+                                                    {d.license_expiry ? format(parseISO(d.license_expiry), 'dd/MM/yyyy') : '—'}
                                                 </span>
                                                 {expired && <span className="pill pill-cancelled text-xs">Expired</span>}
                                             </div>

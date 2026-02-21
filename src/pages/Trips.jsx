@@ -117,7 +117,7 @@ export default function Trips() {
                                     <td className="table-cell text-slate-300">{t.drivers?.name}</td>
                                     <td className="table-cell">{t.cargo_weight?.toLocaleString()} kg</td>
                                     <td className="table-cell">{t.expected_distance} km</td>
-                                    <td className="table-cell text-emerald-400 font-semibold">${t.revenue?.toLocaleString()}</td>
+                                    <td className="table-cell text-emerald-400 font-semibold">₹{t.revenue?.toLocaleString()}</td>
                                     <td className="table-cell"><StatusPill status={t.status} /></td>
                                     <td className="table-cell">
                                         <div className="flex items-center gap-1">

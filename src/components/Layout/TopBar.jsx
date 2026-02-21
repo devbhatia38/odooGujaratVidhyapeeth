@@ -33,7 +33,7 @@ export default function TopBar({ onMenuClick }) {
                 </button>
                 <div className="h-6 w-px bg-surface-border mx-1" />
                 <span className="text-xs text-slate-500 hidden md:block">
-                    {new Date().toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })}
+                    {new Date().toLocaleDateString('en-IN', { weekday: 'short', day: '2-digit', month: '2-digit', year: 'numeric' })}
                 </span>
             </div>
         </header>

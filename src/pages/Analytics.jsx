@@ -15,7 +15,7 @@ const CustomTooltip = ({ active, payload, label }) => {
             <p className="text-slate-400 mb-1 font-medium">{label}</p>
             {payload.map(p => (
                 <p key={p.name} style={{ color: p.color }} className="font-semibold">
-                    {p.name}: {p.value}
+                    {p.name}: {typeof p.value === 'number' && p.value > 100 ? `₹${(p.value / 100000).toFixed(1)}L` : p.value}
                 </p>
             ))}
         </div>
@@ -128,10 +128,10 @@ export default function Analytics() {
                         <BarChart data={costRevData} barGap={4}>
                             <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
                             <XAxis dataKey="name" tick={{ fill: '#94a3b8', fontSize: 11 }} axisLine={false} tickLine={false} />
-                            <YAxis tick={{ fill: '#94a3b8', fontSize: 11 }} axisLine={false} tickLine={false} tickFormatter={v => `$${(v / 1000).toFixed(0)}k`} />
+                            <YAxis tick={{ fill: '#94a3b8', fontSize: 11 }} axisLine={false} tickLine={false} tickFormatter={v => `₹${(v / 100000).toFixed(0)}L`} />
                             <Tooltip content={<CustomTooltip />} />
-                            <Bar dataKey="revenue" name="Revenue ($)" fill="#3b82f6" radius={[4, 4, 0, 0]} />
-                            <Bar dataKey="expenses" name="Expenses ($)" fill="#f59e0b" radius={[4, 4, 0, 0]} />
+                            <Bar dataKey="revenue" name="Revenue (₹)" fill="#3b82f6" radius={[4, 4, 0, 0]} />
+                            <Bar dataKey="expenses" name="Expenses (₹)" fill="#f59e0b" radius={[4, 4, 0, 0]} />
                         </BarChart>
                     </ResponsiveContainer>
                 </div>
@@ -161,8 +161,8 @@ export default function Analytics() {
                                         </div>
                                     </td>
                                     <td className="table-cell text-slate-300">{a.tripCount}</td>
-                                    <td className="table-cell text-emerald-400 font-semibold">${a.totalRevenue.toLocaleString()}</td>
-                                    <td className="table-cell text-red-400 font-semibold">${a.totalExpenses.toLocaleString()}</td>
+                                    <td className="table-cell text-emerald-400 font-semibold">₹{(a.totalRevenue / 100000).toFixed(1)}L</td>
+                                    <td className="table-cell text-red-400 font-semibold">₹{(a.totalExpenses / 100000).toFixed(1)}L</td>
                                     <td className="table-cell text-slate-300">{a.totalDistance.toLocaleString()} km</td>
                                     <td className="table-cell">
                                         {a.fuelEfficiency > 0 ? (

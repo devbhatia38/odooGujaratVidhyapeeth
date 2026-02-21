@@ -55,9 +55,9 @@ export default function Maintenance() {
             {/* Summary cards */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
                 {[
-                    { label: 'Total Cost', value: `$${expenses.reduce((s, e) => s + e.cost, 0).toLocaleString()}`, color: 'text-red-400' },
-                    { label: 'Fuel Cost', value: `$${expenses.filter(e => e.type === 'fuel').reduce((s, e) => s + e.cost, 0).toLocaleString()}`, color: 'text-purple-400' },
-                    { label: 'Maintenance Cost', value: `$${expenses.filter(e => e.type === 'maintenance').reduce((s, e) => s + e.cost, 0).toLocaleString()}`, color: 'text-amber-400' },
+                    { label: 'Total Cost', value: `₹${expenses.reduce((s, e) => s + e.cost, 0).toLocaleString()}`, color: 'text-red-400' },
+                    { label: 'Fuel Cost', value: `₹${expenses.filter(e => e.type === 'fuel').reduce((s, e) => s + e.cost, 0).toLocaleString()}`, color: 'text-purple-400' },
+                    { label: 'Maintenance Cost', value: `₹${expenses.filter(e => e.type === 'maintenance').reduce((s, e) => s + e.cost, 0).toLocaleString()}`, color: 'text-amber-400' },
                     { label: 'Total Liters', value: `${expenses.reduce((s, e) => s + e.liters, 0).toLocaleString()} L`, color: 'text-brand-400' },
                 ].map(c => (
                     <div key={c.label} className="card">
@@ -79,7 +79,7 @@ export default function Maintenance() {
                     <option value="maintenance">Maintenance</option>
                 </select>
                 <div className="flex items-center gap-2 text-sm text-slate-400 ml-auto">
-                    Showing {filtered.length} entries · Total: <span className="text-red-400 font-semibold">${totalCost.toLocaleString()}</span>
+                    Showing {filtered.length} entries · Total: <span className="text-red-400 font-semibold">₹{totalCost.toLocaleString()}</span>
                 </div>
             </div>
 
@@ -99,7 +99,7 @@ export default function Maintenance() {
                                 <tr><td colSpan={6} className="text-center py-10 text-slate-500">No records found</td></tr>
                             ) : [...filtered].sort((a, b) => new Date(b.date) - new Date(a.date)).map(e => (
                                 <tr key={e.id} className="table-row">
-                                    <td className="table-cell text-slate-400">{format(parseISO(e.date), 'MMM d, yyyy')}</td>
+                                    <td className="table-cell text-slate-400">{format(parseISO(e.date), 'dd/MM/yyyy')}</td>
                                     <td className="table-cell font-medium text-slate-200">{getVehicleName(e.vehicle_id)}</td>
                                     <td className="table-cell">
                                         <span className={`pill pill-${e.type}`}>
@@ -107,7 +107,7 @@ export default function Maintenance() {
                                             {e.type}
                                         </span>
                                     </td>
-                                    <td className="table-cell text-red-400 font-semibold">${e.cost.toLocaleString()}</td>
+                                    <td className="table-cell text-red-400 font-semibold">₹{e.cost.toLocaleString()}</td>
                                     <td className="table-cell text-slate-400">{e.liters > 0 ? `${e.liters} L` : '—'}</td>
                                     <td className="table-cell text-slate-500 max-w-[200px] truncate">{e.notes || '—'}</td>
                                 </tr>

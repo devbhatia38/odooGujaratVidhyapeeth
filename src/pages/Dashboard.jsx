@@ -17,7 +17,7 @@ const CustomTooltip = ({ active, payload, label }) => {
             <p className="text-slate-400 mb-1 font-medium">{label}</p>
             {payload.map(p => (
                 <p key={p.name} style={{ color: p.color }} className="font-semibold">
-                    {p.name}: {typeof p.value === 'number' && p.value > 100 ? `$${p.value.toLocaleString()}` : p.value}
+                    {p.name}: {typeof p.value === 'number' && p.value > 100 ? `₹${(p.value / 100000).toFixed(1)}L` : p.value}
                 </p>
             ))}
         </div>
@@ -69,7 +69,7 @@ export default function Dashboard() {
                         <BarChart data={REVENUE_CHART_DATA} barGap={4}>
                             <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
                             <XAxis dataKey="month" tick={{ fill: '#94a3b8', fontSize: 12 }} axisLine={false} tickLine={false} />
-                            <YAxis tick={{ fill: '#94a3b8', fontSize: 12 }} axisLine={false} tickLine={false} tickFormatter={v => `$${(v / 1000).toFixed(0)}k`} />
+                            <YAxis tick={{ fill: '#94a3b8', fontSize: 12 }} axisLine={false} tickLine={false} tickFormatter={v => `₹${(v / 100000).toFixed(0)}L`} />
                             <Tooltip content={<CustomTooltip />} />
                             <Legend wrapperStyle={{ color: '#94a3b8', fontSize: '12px' }} />
                             <Bar dataKey="revenue" name="Revenue" fill="#3b82f6" radius={[4, 4, 0, 0]} />
